@@ -4,31 +4,27 @@
 
 ## Installation
 
-From your sy/project based application directory, run this command:
+From your `sy/project` application directory:
 
 ```bash
-composer install-plugin link
-```
----
-**NOTES**
-
-The install-plugin command will do all these following steps:
-
-```bash
-$ composer require sy/bootstrap-link
+composer require sy/bootstrap-link
 ```
 
-## Database
+The project's `post-update-cmd` hook then runs `@sy install`
+(`sy/project` 8.0.0, `sy/bootstrap` ≥ 2.2),
+which does the two things this package needs:
 
-Use the database installation script: ```sql/install.sql```
+1. `flyway repair` then `migrate` — on the core schema and on the plugin schema
+   (`flyway_link_history`), from the package's own `sql/` directory, so `sql/install.sql`
+   is no longer copied into the project;
+2. `assets/css/app.css` — rebuilt when a plugin `.scss` file is newer than it; Gulp reads
+   `protected/vendor/sy/bootstrap-*/scss/*.scss` directly, so
+   `scss/_bootstrap-link.scss` is no longer copied into `protected/scss` nor imported into
+   `app.scss`.
 
-## CSS
-
-Copy the scss file ```scss/_bootstrap-link.scss``` into your project scss directory: ```protected/scss```
-
-Import it in your ```app.scss``` file and rebuild the css file.
-
----
+The package ships no template, no asset and no translation file. `composer install-plugin`
+no longer exists (`sy/project 8.0.0`); on a project older than that, run
+`composer sy install` after the `composer require`.
 
 ## Add link section in the user account panel
 
