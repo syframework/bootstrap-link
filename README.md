@@ -17,7 +17,8 @@ which does the two things this package needs:
 1. `flyway repair` then `migrate` — on the core schema and on the plugin schema
    (`flyway_link_history`), from the package's own `sql/` directory, so `sql/install.sql`
    is no longer copied into the project;
-2. `assets/css/app.css` — rebuilt when a plugin `.scss` file is newer than it; Gulp reads
+2. `assets/css/app.css` — rebuilt when a plugin `.scss` file or an installed package
+   is newer than it; Gulp reads
    `protected/vendor/sy/bootstrap-*/scss/*.scss` directly, so
    `scss/_bootstrap-link.scss` is no longer copied into `protected/scss` nor imported into
    `app.scss`.

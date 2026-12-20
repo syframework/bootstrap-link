@@ -7,6 +7,11 @@ use Sy\Bootstrap\Component\Icon;
 class Div extends \Sy\Component\WebComponent {
 
 	/**
+	 * @var string
+	 */
+	private const DEFAULT_BRAND = 'website';
+
+	/**
 	 * @var array
 	 */
 	private $links;
@@ -42,7 +47,7 @@ class Div extends \Sy\Component\WebComponent {
 	}
 
 	private function init() {
-		$fa = [
+		$brands = [
 			'website'      => ['title' => $this->_('Website'), 'icon' => 'globe'],
 			'facebook'     => ['title' => 'Facebook',          'icon' => 'facebook-f'],
 			'instagram'    => ['title' => 'Instagram',         'icon' => 'instagram'],
@@ -73,13 +78,19 @@ class Div extends \Sy\Component\WebComponent {
 		];
 
 		foreach ($this->links as $link) {
+			// The icon column may be null, empty or hold a brand unknown to this
+			// package: never build an Icon with an undefined name
+			$name = (string) ($link['icon'] ?? '');
+			if ($name === '') $name = self::DEFAULT_BRAND;
+			$brand = $brands[$name] ?? null;
 			$this->setVars([
-				'ID'    => $link['id'],
-				'BRAND' => $link['icon'],
-				'ICON'  => new Icon($fa[$link['icon']]['icon'], ['icon-style' => 'brands']),
-				'URL'   => $link['url'],
-				'TITLE' => $fa[$link['icon']]['title'],
-				'PROP'  => $link['icon'] === 'website' ? 'itemprop="url"' : '',
+				'ID'          => $link['id'],
+				'BRAND'       => $name,
+				'ICON'        => new Icon($brand['icon'] ?? $name),
+				'URL'         => $link['url'],
+				'TITLE'       => $brand['title'] ?? ucwords(str_replace('-', ' ', $name)),
+				'PROP'        => $name === self::DEFAULT_BRAND ? 'itemprop="url"' : '',
+				'INPUT_GROUP' => '',
 			]);
 			if ($this->isEdition) {
 				$this->setVars([
